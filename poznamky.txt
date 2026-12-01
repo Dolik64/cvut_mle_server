@@ -94,9 +94,21 @@ srun --partition=fast --nodelist=gpu1 \
   --nodes=1 --ntasks=1 --cpus-per-task=96 \
   --exclusive --gres=gpu:a16:16 --mem=0 \
   --time=04:00:00 --pty bash -l
+  
+  nebo 
+  
+ srun --partition=fast --nodelist=gpu2 \
+  --nodes=1 --ntasks=1 --cpus-per-task=96 \
+  --exclusive --gres=gpu:a16:16 --mem=0 \
+  --time=04:00:00 --pty bash -l
 
 Pokud vypíše „queued and waiting for resources“, čekat.
 Pokračovat až po zobrazení dolezj48@gpu1.
+
+pokud chces jiny server muzes zjistit jejich vytizenost pomoci 
+
+sinfo -N -o "%N %T %C %G"
+squeue -t RUNNING -o "%.10i %.12u %.12L %.20e %N"
 
 
 4. OVĚŘIT SERVER A ULOŽENÉ PROSTŘEDÍ
